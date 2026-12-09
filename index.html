@@ -280,8 +280,10 @@
     /* Studio Games Catalog (scalable for future releases!) */
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 22px;
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .studio-game-card {
@@ -587,32 +589,6 @@
             <div class="card-actions">
               <a class="btn-secondary" href="jogos/2p-arcade.html" data-i18n="btnDetails">Ver Detalhes</a>
               <a class="btn-primary js-playstore-link" href="https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade" target="_blank" rel="noopener" data-i18n="btnDownload">▶ Baixar Grátis</a>
-            </div>
-          </article>
-
-          <!-- Future Game Slot -->
-          <article class="studio-game-card coming-soon">
-            <div>
-              <div class="game-card-top">
-                <div class="coming-icon">🚀</div>
-                <div>
-                  <span class="status-pill soon" data-i18n="statusSoon">★ Em Desenvolvimento</span>
-                  <h3 data-i18n="soonTitle">Próximo Jogo da Attarding Games</h3>
-                </div>
-              </div>
-              <p style="margin-top: 14px;" data-i18n="soonDesc">
-                Estamos preparando novas ideias leves, divertidas e 100% offline para expandir o catálogo do estúdio. Acompanhe os bastidores, prévias e novidades nas nossas redes!
-              </p>
-              <div class="mini-chips" style="margin-top: 14px;">
-                <span class="mini-chip" data-i18n="s1">🇧🇷 Indie BR</span>
-                <span class="mini-chip" data-i18n="s2">📱 Android</span>
-                <span class="mini-chip" data-i18n="s3">📶 Offline</span>
-              </div>
-            </div>
-
-            <div class="card-actions">
-              <a class="btn-secondary" href="https://www.tiktok.com/@attardinggames" target="_blank" rel="noopener" data-i18n="btnFollowTikTok">🎵 Acompanhar no TikTok</a>
-              <a class="btn-secondary" href="https://www.youtube.com/@attardingames" target="_blank" rel="noopener" data-i18n="btnFollowYT">▶️ Acompanhar no YouTube</a>
             </div>
           </article>
         </div>
