@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attarding Games — Estúdio Indie Brasileiro de Jogos Offline</title>
+  <meta name="description" content="Attarding Games: estúdio indie brasileiro focado em jogos leves, acessíveis e 100% offline para aproximar pessoas. Conheça nosso catálogo de jogos!" />
+  <meta property="og:title" content="Attarding Games — Estúdio Indie de Jogos Mobile Offline" />
+  <meta property="og:description" content="Jogos leves, divertidos e 100% offline criados no Brasil para jogar sozinho ou de 2!" />
+  <meta property="og:image" content="assets/logo-attarding.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-attarding.jpg" />
+  <style>
+    :root {
+      --bg-main: #19183b;
+      --bg-card: #12112e;
+      --bg-indigo: #232152;
+      --magenta: #f25461;
+      --cyan: #f8a01d;
+      --indigo: #f8a01d;
+      --gold: #fcebb6;
+      --green: #34d399;
+      --text: #ffffff;
+      --muted: #d6d5eb;
+      --subtle: #9e9cc0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(248, 160, 29, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(242, 84, 97, 0.16), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(252, 235, 182, 0.08), transparent 46%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 16, 32, 0.84);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.22);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--indigo);
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(30, 27, 75, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--indigo), var(--magenta));
+      color: #fff;
+    }
+
+    /* Studio Hero */
+    .hero {
+      padding: 48px 0 38px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, var(--indigo), var(--magenta));
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.34);
+      transition: transform 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(236, 72, 153, 0.48);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(20, 26, 53, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .mascot-frame {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      border-radius: 26px;
+      padding: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.65), rgba(236, 72, 153, 0.65));
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 36px rgba(99, 102, 241, 0.28);
+    }
+
+    .mascot-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--subtle);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Studio Games Catalog (scalable for future releases!) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .studio-game-card {
+      background: linear-gradient(155deg, rgba(26, 31, 66, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .studio-game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+    }
+
+    .studio-game-card.coming-soon {
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.35);
+      background: linear-gradient(155deg, rgba(20, 26, 53, 0.65), rgba(11, 16, 32, 0.85));
+    }
+
+    .studio-game-card.coming-soon:hover {
+      border-color: var(--magenta);
+    }
+
+    .game-card-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .game-app-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      flex-shrink: 0;
+    }
+
+    .coming-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 2px dashed rgba(236, 72, 153, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .status-pill.live {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: var(--green);
+    }
+
+    .status-pill.soon {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold);
+    }
+
+    .studio-game-card h3 {
+      font-size: 1.22rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .studio-game-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .mini-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-chip {
+      background: rgba(30, 27, 75, 0.8);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .card-actions .btn-primary,
+    .card-actions .btn-secondary {
+      flex: 1;
+      min-width: 140px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+    }
+
+    /* About Studio */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-box {
+      background: linear-gradient(145deg, rgba(30, 27, 75, 0.7), rgba(15, 23, 42, 0.88));
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .pillar-icon { font-size: 1.7rem; margin-bottom: 10px; }
+    .pillar-box h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .pillar-box p { color: var(--muted); font-size: 0.86rem; }
+
+    /* Social CTA */
+    .community-box {
+      background: linear-gradient(135deg, rgba(46, 16, 101, 0.9), rgba(15, 23, 42, 0.96));
+      border: 1.5px solid rgba(236, 72, 153, 0.42);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .community-box h2 {
+      font-size: clamp(1.45rem, 3.5vw, 2.05rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .community-box p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(99, 102, 241, 0.18);
+      padding: 26px 0 36px;
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.82rem;
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer a:hover { color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .cta-group { justify-content: center; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .cta-group .btn-primary, .cta-group .btn-secondary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <img src="assets/logo-attarding.jpg" alt="Attarding Games" />
+        <div>
+          <span class="brand-name">ATTARDING GAMES</span>
+          <span class="brand-sub">ARCADE • OFFLINE • DIVERSÃO</span>
+        </div>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#jogos" data-i18n="navGames">Nossos Jogos</a>
+          <a href="#sobre" data-i18n="navAbout">Sobre</a>
+          <a href="#comunidade" data-i18n="navCommunity">Redes</a>
+        </nav>
+        <div class="lang-switch" aria-label="Idioma">
+          <button class="lang-btn active" data-lang="pt">PT</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Studio Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge" data-i18n="badge">🎮 Estúdio Indie Brasileiro</div>
+          <h1 data-i18n-html="heroTitle">Criamos Jogos <span class="grad-text">Leves e 100% Offline</span> Para Aproximar Pessoas</h1>
+          <p data-i18n="heroDesc">
+            Bem-vindo à <strong>Attarding Games</strong>! Desenvolvemos jogos mobile rápidos, divertidos e acessíveis para jogar com família, amigos ou sozinho — sem precisar de Wi-Fi.
+          </p>
+          <div class="cta-group">
+            <a class="btn-primary" href="#jogos" data-i18n="ctaCatalog">🕹️ Ver Nossos Jogos</a>
+            <a class="btn-secondary" href="jogos/2p-arcade.html" data-i18n="ctaFlagship">Conhecer o 2P Arcade →</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mascot-frame" style="background: linear-gradient(135deg, rgba(248, 160, 29, 0.75), rgba(242, 84, 97, 0.75)); max-width: 340px;">
+            <img src="assets/logo-attarding.jpg" alt="Logo Oficial Attarding Games" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Games Catalog -->
+    <section id="jogos">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="catalogTitle">Nossos Jogos</h2>
+          <p data-i18n="catalogSub">Nosso catálogo oficial para Android — feito com carinho e sempre crescendo.</p>
+        </div>
+
+        <div class="catalog-grid">
+          <!-- Game 1: 2P Arcade -->
+          <article class="studio-game-card">
+            <div>
+              <div class="game-card-top">
+                <img class="game-app-icon" src="assets/icone-2p-arcade.png" alt="2P Arcade" />
+                <div>
+                  <span class="status-pill live" data-i18n="statusLive">● Disponível na Google Play</span>
+                  <h3>2P Arcade: Jogos de 2 Offline</h3>
+                </div>
+              </div>
+              <p style="margin-top: 14px;" data-i18n="g1Summary">
+                8 jogos clássicos e arcade no mesmo app (Memória, Cobrinha, Moto Tron, Jogo da Velha, Quebra-Blocos, Quebra-Cabeça, 2048 e Canhão Laser) para jogar solo ou de 2 no mesmo celular.
+              </p>
+              <div class="mini-chips" style="margin-top: 14px;">
+                <span class="mini-chip" data-i18n="c1">🕹️ 8 em 1</span>
+                <span class="mini-chip" data-i18n="c2">📶 100% Offline</span>
+                <span class="mini-chip" data-i18n="c3">👥 1 ou 2P</span>
+                <span class="mini-chip" data-i18n="c4">⚡ 24 MB • Grátis</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn-secondary" href="jogos/2p-arcade.html" data-i18n="btnDetails">Ver Detalhes</a>
+              <a class="btn-primary js-playstore-link" href="https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade" target="_blank" rel="noopener" data-i18n="btnDownload">▶ Baixar Grátis</a>
+            </div>
+          </article>
+
+          <!-- Future Game Slot -->
+          <article class="studio-game-card coming-soon">
+            <div>
+              <div class="game-card-top">
+                <div class="coming-icon">🚀</div>
+                <div>
+                  <span class="status-pill soon" data-i18n="statusSoon">★ Em Desenvolvimento</span>
+                  <h3 data-i18n="soonTitle">Próximo Jogo da Attarding Games</h3>
+                </div>
+              </div>
+              <p style="margin-top: 14px;" data-i18n="soonDesc">
+                Estamos preparando novas ideias leves, divertidas e 100% offline para expandir o catálogo do estúdio. Acompanhe os bastidores, prévias e novidades nas nossas redes!
+              </p>
+              <div class="mini-chips" style="margin-top: 14px;">
+                <span class="mini-chip" data-i18n="s1">🇧🇷 Indie BR</span>
+                <span class="mini-chip" data-i18n="s2">📱 Android</span>
+                <span class="mini-chip" data-i18n="s3">📶 Offline</span>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn-secondary" href="https://www.tiktok.com/@attardinggames" target="_blank" rel="noopener" data-i18n="btnFollowTikTok">🎵 Acompanhar no TikTok</a>
+              <a class="btn-secondary" href="https://www.youtube.com/@attardingames" target="_blank" rel="noopener" data-i18n="btnFollowYT">▶️ Acompanhar no YouTube</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Studio -->
+    <section id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="aboutTitle">Sobre a Attarding Games</h2>
+          <p data-i18n="aboutSub">A essência por trás de cada jogo que criamos.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-box">
+            <div class="pillar-icon">📶</div>
+            <h3 data-i18n="p1Title">Leves e 100% Offline</h3>
+            <p data-i18n="p1Desc">Apps compactos que rodam liso em qualquer celular, perfeitos para viagens, filas e momentos sem Wi-Fi.</p>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-icon">🤝</div>
+            <h3 data-i18n="p2Title">Feitos Para Aproximar</h3>
+            <p data-i18n="p2Desc">Acreditamos em jogos simples e diretos que reúnem pais e filhos, amigos e casais no mesmo lugar.</p>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-icon">🇧🇷</div>
+            <h3 data-i18n="p3Title">Estúdio Indie Brasileiro</h3>
+            <p data-i18n="p3Desc">Desenvolvimento independente, próximo da comunidade e em evolução constante com feedback real dos jogadores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community / Socials -->
+    <section id="comunidade">
+      <div class="container">
+        <div class="community-box">
+          <h2 data-i18n="commTitle">Acompanhe a Attarding Games</h2>
+          <p data-i18n="commDesc">Bastidores, novos jogos, atualizações e desafios direto nos nossos canais oficiais!</p>
+          <div class="socials">
+            <a class="social-btn" href="https://www.tiktok.com/@attardinggames" target="_blank" rel="noopener">🎵 TikTok • @attardinggames</a>
+            <a class="social-btn" href="https://www.youtube.com/@attardingames" target="_blank" rel="noopener">▶️ YouTube • @attardingames</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> <strong>Attarding Games</strong> — <span data-i18n="footerTag">Estúdio Indie Brasileiro</span></p>
+      <div class="footer-links">
+        <a href="jogos/2p-arcade.html">2P Arcade</a>
+        <a href="privacy-policy.html" data-i18n="privacy">Política de Privacidade</a>
+        <a href="baixar.html" data-i18n="directLink">Link Direto Google Play</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const PLAY_WEB = 'https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade';
+    const PLAY_INTENT = 'intent://details?id=com.attardinggames.twoparcade#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(PLAY_WEB) + ';end';
+    if (/Android/i.test(navigator.userAgent)) {
+      document.querySelectorAll('.js-playstore-link').forEach((el) => {
+        el.setAttribute('href', PLAY_INTENT);
+        el.removeAttribute('target');
+      });
+    }
+
+    const i18n = {
+      pt: {
+        navGames: 'Nossos Jogos', navAbout: 'Sobre', navCommunity: 'Redes',
+        badge: '🎮 Estúdio Indie Brasileiro',
+        heroTitle: 'Criamos Jogos <span class="grad-text">Leves e 100% Offline</span> Para Aproximar Pessoas',
+        heroDesc: 'Bem-vindo à <strong>Attarding Games</strong>! Desenvolvemos jogos mobile rápidos, divertidos e acessíveis para jogar com família, amigos ou sozinho — sem precisar de Wi-Fi.',
+        ctaCatalog: '🕹️ Ver Nossos Jogos', ctaFlagship: 'Conhecer o 2P Arcade →',
+        catalogTitle: 'Nossos Jogos', catalogSub: 'Nosso catálogo oficial para Android — feito com carinho e sempre crescendo.',
+        statusLive: '● Disponível na Google Play',
+        g1Summary: '8 jogos clássicos e arcade no mesmo app (Memória, Cobrinha, Moto Tron, Jogo da Velha, Quebra-Blocos, Quebra-Cabeça, 2048 e Canhão Laser) para jogar solo ou de 2 no mesmo celular.',
+        c1: '🕹️ 8 em 1', c2: '📶 100% Offline', c3: '👥 1 ou 2P', c4: '⚡ 24 MB • Grátis',
+        btnDetails: 'Ver Detalhes', btnDownload: '▶ Baixar Grátis',
+        statusSoon: '★ Em Desenvolvimento', soonTitle: 'Próximo Jogo da Attarding Games',
+        soonDesc: 'Estamos preparando novas ideias leves, divertidas e 100% offline para expandir o catálogo do estúdio. Acompanhe os bastidores, prévias e novidades nas nossas redes!',
+        s1: '🇧🇷 Indie BR', s2: '📱 Android', s3: '📶 Offline',
+        btnFollowTikTok: '🎵 Acompanhar no TikTok', btnFollowYT: '▶️ Acompanhar no YouTube',
+        aboutTitle: 'Sobre a Attarding Games', aboutSub: 'A essência por trás de cada jogo que criamos.',
+        p1Title: 'Leves e 100% Offline', p1Desc: 'Apps compactos que rodam liso em qualquer celular, perfeitos para viagens, filas e momentos sem Wi-Fi.',
+        p2Title: 'Feitos Para Aproximar', p2Desc: 'Acreditamos em jogos simples e diretos que reúnem pais e filhos, amigos e casais no mesmo lugar.',
+        p3Title: 'Estúdio Indie Brasileiro', p3Desc: 'Desenvolvimento independente, próximo da comunidade e em evolução constante com feedback real dos jogadores.',
+        commTitle: 'Acompanhe a Attarding Games', commDesc: 'Bastidores, novos jogos, atualizações e desafios direto nos nossos canais oficiais!',
+        footerTag: 'Estúdio Indie Brasileiro', privacy: 'Política de Privacidade', directLink: 'Link Direto Google Play'
+      },
+      en: {
+        navGames: 'Our Games', navAbout: 'About', navCommunity: 'Socials',
+        badge: '🎮 Brazilian Indie Studio',
+        heroTitle: 'We Build <span class="grad-text">Lightweight & 100% Offline</span> Games to Bring People Together',
+        heroDesc: 'Welcome to <strong>Attarding Games</strong>! We craft fast, fun and accessible mobile games for family, friends and solo play — no Wi-Fi required.',
+        ctaCatalog: '🕹️ Explore Our Games', ctaFlagship: 'Explore 2P Arcade →',
+        catalogTitle: 'Our Games', catalogSub: 'Our official Android catalog — crafted with care and growing.',
+        statusLive: '● Live on Google Play',
+        g1Summary: '8 classic and arcade games in one app (Memory, Snake, Tron Ryder, Tic-Tac-Toe, Brick Breaker, Slide Puzzle, 2048 and Cyber Cannon) for 1 or 2 players on the same phone.',
+        c1: '🕹️ 8-in-1', c2: '📶 100% Offline', c3: '👥 1 or 2P', c4: '⚡ 24 MB • Free',
+        btnDetails: 'View Details', btnDownload: '▶ Download Free',
+        statusSoon: '★ In Development', soonTitle: 'Next Attarding Games Title',
+        soonDesc: 'We are brewing new lightweight, fun and 100% offline mobile games to grow our catalog. Follow our channels for sneak peeks and dev updates!',
+        s1: '🇧🇷 Indie BR', s2: '📱 Android', s3: '📶 Offline',
+        btnFollowTikTok: '🎵 Follow on TikTok', btnFollowYT: '▶️ Follow on YouTube',
+        aboutTitle: 'About Attarding Games', aboutSub: 'The philosophy behind every game we build.',
+        p1Title: 'Lightweight & 100% Offline', p1Desc: 'Compact apps that run smoothly on any Android phone — ideal for trips, queues and offline moments.',
+        p2Title: 'Built to Bring People Together', p2Desc: 'We love simple, joyful games that gather parents, kids, friends and couples around the same screen.',
+        p3Title: 'Independent Brazilian Studio', p3Desc: 'Indie development close to the community, constantly improving with real player feedback.',
+        commTitle: 'Follow Attarding Games', commDesc: 'Behind the scenes, upcoming releases, updates and challenges on our official channels!',
+        footerTag: 'Brazilian Indie Game Studio', privacy: 'Privacy Policy', directLink: 'Direct Google Play Link'
+      },
+      es: {
+        navGames: 'Nuestros Juegos', navAbout: 'Sobre Nosotros', navCommunity: 'Redes',
+        badge: '🎮 Estudio Indie Brasileño',
+        heroTitle: 'Creamos Juegos <span class="grad-text">Ligeros y 100% Offline</span> Para Acercar Personas',
+        heroDesc: '¡Bienvenido a <strong>Attarding Games</strong>! Desarrollamos juegos móviles rápidos, divertidos y accesibles para disfrutar con familia, amigos o solo — sin necesitar Wi-Fi.',
+        ctaCatalog: '🕹️ Ver Nuestros Juegos', ctaFlagship: 'Conocer 2P Arcade →',
+        catalogTitle: 'Nuestros Juegos', catalogSub: 'Nuestro catálogo oficial para Android — hecho con cariño y en constante crecimiento.',
+        statusLive: '● Disponible en Google Play',
+        g1Summary: '8 juegos clásicos y arcade en una sola app (Memoria, Serpiente, Moto Tron, Tres en Raya, Rompe-Bloques, Rompecabezas, 2048 y Cañón Láser) para 1 o 2 jugadores en el mismo celular.',
+        c1: '🕹️ 8 en 1', c2: '📶 100% Offline', c3: '👥 1 o 2P', c4: '⚡ 24 MB • Gratis',
+        btnDetails: 'Ver Detalles', btnDownload: '▶ Descargar Gratis',
+        statusSoon: '★ En Desarrollo', soonTitle: 'Próximo Juego de Attarding Games',
+        soonDesc: 'Estamos preparando nuevas ideas ligeras, divertidas y 100% offline para expandir el catálogo del estudio. ¡Síguenos para ver adelantos y novedades!',
+        s1: '🇧🇷 Indie BR', s2: '📱 Android', s3: '📶 Offline',
+        btnFollowTikTok: '🎵 Seguir en TikTok', btnFollowYT: '▶️ Seguir en YouTube',
+        aboutTitle: 'Sobre Attarding Games', aboutSub: 'La esencia detrás de cada juego que creamos.',
+        p1Title: 'Ligeros y 100% Offline', p1Desc: 'Apps compactas que funcionan fluido en cualquier celular, ideales para viajes, filas y momentos sin Wi-Fi.',
+        p2Title: 'Hechos Para Compartir', p2Desc: 'Creemos en juegos simples y directos que reúnen a padres e hijos, amigos y parejas.',
+        p3Title: 'Estudio Indie Brasileño', p3Desc: 'Desarrollo independiente, cercano a la comunidad y en constante evolución con feedback real.',
+        commTitle: 'Sigue a Attarding Games', commDesc: '¡Detrás de cámaras, nuevos juegos, actualizaciones y retos en nuestros canales oficiales!',
+        footerTag: 'Estudio Indie Brasileño', privacy: 'Política de Privacidad', directLink: 'Enlace Directo Google Play'
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.pt;
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+
+    const browserLang = (navigator.language || 'pt').toLowerCase();
+    if (browserLang.startsWith('en')) applyLang('en');
+    else if (browserLang.startsWith('es')) applyLang('es');
+  </script>
+</body>
+</html>

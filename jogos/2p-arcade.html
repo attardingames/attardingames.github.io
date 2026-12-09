@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2P Arcade: Jogos de 2 Offline — Attarding Games</title>
+  <meta name="description" content="Baixe grátis o 2P Arcade: 8 mini-jogos leves e 100% offline para jogar sozinho ou de 2 no mesmo celular!" />
+  <meta property="og:title" content="2P Arcade: Jogos de 2 Offline — Attarding Games" />
+  <meta property="og:description" content="8 jogos clássicos e arcade em só 24 MB. 100% offline, grátis na Google Play!" />
+  <meta property="og:image" content="../assets/mascot.jpg" />
+  <link rel="icon" type="image/png" href="../assets/icone-2p-arcade.png" />
+  <style>
+    :root {
+      --bg-main: #19183b;
+      --bg-card: #12112e;
+      --magenta: #f25461;
+      --cyan: #f8a01d;
+      --indigo: #f8a01d;
+      --gold: #fcebb6;
+      --text: #ffffff;
+      --muted: #d6d5eb;
+      --subtle: #9e9cc0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(248, 160, 29, 0.15), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(242, 84, 97, 0.15), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(252, 235, 182, 0.08), transparent 45%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 16, 32, 0.84);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.22);
+    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .back-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; color: var(--muted); }
+    .back-brand:hover { color: var(--cyan); }
+    .back-brand img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--indigo); object-fit: cover; }
+
+    .lang-switch {
+      display: inline-flex; background: rgba(30, 27, 75, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      background: transparent; border: none; color: var(--muted); font-size: 0.74rem;
+      font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: linear-gradient(135deg, var(--indigo), var(--magenta)); color: #fff; }
+
+    .hero { padding: 40px 0 32px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.95rem, 5vw, 3rem); font-weight: 900; line-height: 1.12; margin-bottom: 14px; }
+    .grad-text { background: linear-gradient(90deg, var(--cyan), var(--magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 20px; max-width: 540px; }
+
+    .stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .stat-chip {
+      background: rgba(30, 27, 75, 0.78); border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 7px 13px; border-radius: 12px; font-size: 0.82rem; font-weight: 700; color: #e2e8f0;
+    }
+    .btn-playstore {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 26px; border-radius: 14px; font-size: 1rem; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, var(--indigo), var(--magenta));
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.35); transition: transform 0.18s;
+    }
+    .btn-playstore:hover { transform: translateY(-2px); }
+
+    .hero-visual { display: flex; justify-content: center; }
+    .app-hero-card {
+      width: 100%; max-width: 300px; text-align: center;
+      background: linear-gradient(155deg, rgba(30, 27, 75, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 26px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .app-hero-card img { width: 150px; height: 150px; border-radius: 32px; margin-bottom: 14px; box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25); }
+    .app-hero-card h2 { font-size: 1.25rem; font-weight: 900; }
+    .app-hero-card span { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--gold); font-weight: 700; }
+
+    section { padding: 42px 0; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3.5vw, 2.15rem); font-weight: 900; margin-bottom: 8px; }
+    .section-head p { color: var(--subtle); max-width: 560px; margin: 0 auto; }
+
+    .games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .game-card {
+      background: rgba(20, 26, 53, 0.86); border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .game-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .game-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .game-body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 6px; }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .game-body h3 { font-size: 0.95rem; font-weight: 800; }
+    .tag { font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
+    .tag.duel { background: rgba(236, 72, 153, 0.16); color: #f472b6; }
+    .game-body p { font-size: 0.78rem; color: var(--subtle); line-height: 1.4; }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(46, 16, 101, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1.5px solid rgba(236, 72, 153, 0.45); border-radius: 24px; padding: 34px 24px; text-align: center;
+    }
+    .cta-banner h2 { font-size: clamp(1.45rem, 3.5vw, 2rem); font-weight: 900; margin-bottom: 10px; }
+    .cta-banner p { color: var(--muted); max-width: 520px; margin: 0 auto 22px; }
+
+    footer { border-top: 1px solid rgba(99, 102, 241, 0.18); padding: 24px 0 34px; text-align: center; color: var(--subtle); font-size: 0.82rem; }
+    footer .footer-links { display: flex; justify-content: center; gap: 18px; margin-top: 10px; flex-wrap: wrap; }
+    footer a:hover { color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .stats-row { justify-content: center; }
+      .games-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .games-grid { gap: 12px; }
+      .btn-playstore { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="../index.html" class="back-brand">
+        <img src="../assets/logo-attarding.jpg" alt="Attarding Games" />
+        <span data-i18n="backStudio">← Voltar para Attarding Games</span>
+      </a>
+      <div class="lang-switch" aria-label="Idioma">
+        <button class="lang-btn active" data-lang="pt">PT</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge" data-i18n="badge">🕹️ Jogo Oficial • Attarding Games</div>
+          <h1 data-i18n-html="heroTitle">2P Arcade: <span class="grad-text">8 Jogos Offline</span> no Mesmo Celular</h1>
+          <p data-i18n="heroDesc">
+            Desafie amigos, filhos ou casal no mesmo aparelho — sem precisar de Wi-Fi. Todos os 8 clássicos em um app leve de apenas 24 MB!
+          </p>
+          <div class="stats-row">
+            <span class="stat-chip" data-i18n="stat1">🕹️ 8 Jogos em 1 App</span>
+            <span class="stat-chip" data-i18n="stat2">📶 100% Offline</span>
+            <span class="stat-chip" data-i18n="stat3">👥 1 ou 2 Jogadores</span>
+            <span class="stat-chip" data-i18n="stat4">⚡ Só 24 MB • Grátis</span>
+          </div>
+          <a class="btn-playstore js-playstore-link" href="https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade" target="_blank" rel="noopener">
+            <span>▶</span>
+            <span data-i18n="ctaPlay">Baixar Grátis na Google Play</span>
+          </a>
+        </div>
+
+        <div class="hero-visual">
+          <div class="app-hero-card">
+            <img src="../assets/icone-2p-arcade.png" alt="Ícone 2P Arcade" />
+            <h2>2P Arcade</h2>
+            <span data-i18n="pillSub">★ Grátis na Google Play</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jogos">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="gamesTitle">Os 8 Mini-Jogos Inclusos</h2>
+          <p data-i18n="gamesSub">Todos com 3 níveis de dificuldade (Fácil, Médio e Difícil) e suporte 100% offline.</p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card"><img src="../assets/thumbs/memory_thumb.jpg" alt="Jogo da Memória" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g1Title">Jogo da Memória</h3><span class="tag duel">1–2P</span></div><p data-i18n="g1Desc">4 temas exclusivos e disputas de raciocínio para toda a família.</p></div></article>
+          <article class="game-card"><img src="../assets/thumbs/brick_thumb.jpg" alt="Quebra-Blocos" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g2Title">Quebra-Blocos</h3><span class="tag">1P</span></div><p data-i18n="g2Desc">Ação arcade neon destruindo fileiras de blocos com power-ups.</p></div></article>
+          <article class="game-card"><img src="../assets/thumbs/tictactoe_thumb.jpg" alt="Jogo da Velha" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g3Title">Jogo da Velha</h3><span class="tag duel">1–2P</span></div><p data-i18n="g3Desc">Enfrente o robô inteligente ou desafie quem está do seu lado.</p></div></article>
+          <article class="game-card"><img src="../assets/thumbs/snake_thumb.jpg" alt="Cobrinha" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g4Title">Cobrinha</h3><span class="tag duel">1–2P</span></div><p data-i18n="g4Desc">Clássico nostálgico em estilo neon com modo solo e duelo por rodadas.</p></div></article>
+          <article class="game-card"><img src="../assets/thumbs/2048_thumb.jpg" alt="2048" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g5Title">2048</h3><span class="tag">1P</span></div><p data-i18n="g5Desc">Deslize os blocos numéricos e some até alcançar o lendário 2048.</p></div></article>
+          <article class="game-card"><img src="../assets/thumbs/tron_ryder_thumb.jpg" alt="Moto Tron" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g6Title">Moto Tron</h3><span class="tag duel">1–2P</span></div><p data-i18n="g6Desc">Pilote com a Princesa na grade neon desviando de lasers.</p></div></article>
+          <article class="game-card"><img src="../assets/thumbs/slide_puzzle_thumb.jpg" alt="Quebra-Cabeça" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g7Title">Quebra-Cabeça</h3><span class="tag duel">1–2P</span></div><p data-i18n="g7Desc">Deslize as peças para montar a arte da Princesa no menor tempo.</p></div></article>
+          <article class="game-card"><img src="../assets/thumbs/cyber_cannon_thumb.jpg" alt="Canhão Laser" loading="lazy" /><div class="game-body"><div class="game-top"><h3 data-i18n="g8Title">Canhão Laser</h3><span class="tag">1P</span></div><p data-i18n="g8Desc">Dispare lasers duplos e destrua alvos numerados antes que caiam.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-banner">
+          <h2 data-i18n="ctaBottomTitle">Pronto para começar o duelo?</h2>
+          <p data-i18n="ctaBottomDesc">Baixe grátis na Google Play Store — disponível em Português, Inglês e Espanhol!</p>
+          <a class="btn-playstore js-playstore-link" href="https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade" target="_blank" rel="noopener">
+            <span>▶</span>
+            <span data-i18n="ctaPlay">Baixar Grátis na Google Play</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> <strong>Attarding Games</strong></p>
+      <div class="footer-links">
+        <a href="../index.html" data-i18n="backStudio">← Voltar para Attarding Games</a>
+        <a href="../privacy-policy.html" data-i18n="privacy">Política de Privacidade</a>
+        <a href="https://www.tiktok.com/@attardinggames" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@attardingames" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const PLAY_WEB = 'https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade';
+    const PLAY_INTENT = 'intent://details?id=com.attardinggames.twoparcade#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(PLAY_WEB) + ';end';
+    if (/Android/i.test(navigator.userAgent)) {
+      document.querySelectorAll('.js-playstore-link').forEach((el) => {
+        el.setAttribute('href', PLAY_INTENT);
+        el.removeAttribute('target');
+      });
+    }
+
+    const i18n = {
+      pt: {
+        backStudio: '← Voltar para Attarding Games', badge: '🕹️ Jogo Oficial • Attarding Games',
+        heroTitle: '2P Arcade: <span class="grad-text">8 Jogos Offline</span> no Mesmo Celular',
+        heroDesc: 'Desafie amigos, filhos ou casal no mesmo aparelho — sem precisar de Wi-Fi. Todos os 8 clássicos em um app leve de apenas 24 MB!',
+        stat1: '🕹️ 8 Jogos em 1 App', stat2: '📶 100% Offline', stat3: '👥 1 ou 2 Jogadores', stat4: '⚡ Só 24 MB • Grátis',
+        ctaPlay: 'Baixar Grátis na Google Play', pillSub: '★ Grátis na Google Play',
+        gamesTitle: 'Os 8 Mini-Jogos Inclusos', gamesSub: 'Todos com 3 níveis de dificuldade (Fácil, Médio e Difícil) e suporte 100% offline.',
+        g1Title: 'Jogo da Memória', g1Desc: '4 temas exclusivos e disputas de raciocínio para toda a família.',
+        g2Title: 'Quebra-Blocos', g2Desc: 'Ação arcade neon destruindo fileiras de blocos com power-ups.',
+        g3Title: 'Jogo da Velha', g3Desc: 'Enfrente o robô inteligente ou desafie quem está do seu lado.',
+        g4Title: 'Cobrinha', g4Desc: 'Clássico nostálgico em estilo neon com modo solo e duelo por rodadas.',
+        g5Title: '2048', g5Desc: 'Deslize os blocos numéricos e some até alcançar o lendário 2048.',
+        g6Title: 'Moto Tron', g6Desc: 'Pilote com a Princesa na grade neon desviando de lasers.',
+        g7Title: 'Quebra-Cabeça', g7Desc: 'Deslize as peças para montar a arte da Princesa no menor tempo.',
+        g8Title: 'Canhão Laser', g8Desc: 'Dispare lasers duplos e destrua alvos numerados antes que caiam.',
+        ctaBottomTitle: 'Pronto para começar o duelo?', ctaBottomDesc: 'Baixe grátis na Google Play Store — disponível em Português, Inglês e Espanhol!',
+        privacy: 'Política de Privacidade'
+      },
+      en: {
+        backStudio: '← Back to Attarding Games', badge: '🕹️ Official Game • Attarding Games',
+        heroTitle: '2P Arcade: <span class="grad-text">8 Offline Games</span> on One Phone',
+        heroDesc: 'Challenge friends, kids or partners on the same device — no Wi-Fi needed. All 8 classics in a lightweight 24 MB app!',
+        stat1: '🕹️ 8 Games in 1 App', stat2: '📶 100% Offline', stat3: '👥 1 or 2 Players', stat4: '⚡ Only 24 MB • Free',
+        ctaPlay: 'Download Free on Google Play', pillSub: '★ Free on Google Play',
+        gamesTitle: 'All 8 Mini Games Included', gamesSub: 'Each with 3 difficulty levels (Easy, Medium, Hard) and 100% offline play.',
+        g1Title: 'Memory Match', g1Desc: '4 exclusive themes and fun brain battles for the whole family.',
+        g2Title: 'Brick Breaker', g2Desc: 'Neon arcade action smashing rows of bricks with power-ups.',
+        g3Title: 'Tic-Tac-Toe', g3Desc: 'Challenge the smart AI or duel someone sitting right next to you.',
+        g4Title: 'Neon Snake', g4Desc: 'Nostalgic arcade classic with solo mode and turn-based 2P duels.',
+        g5Title: '2048', g5Desc: 'Slide numbered tiles and merge your way to the legendary 2048.',
+        g6Title: 'Tron Ryder', g6Desc: 'Ride with the Princess across the neon grid dodging laser gates.',
+        g7Title: 'Slide Puzzle', g7Desc: 'Slide tiles to assemble the Princess artwork in record time.',
+        g8Title: 'Cyber Cannon', g8Desc: 'Fire twin lasers and blast numbered targets before they drop.',
+        ctaBottomTitle: 'Ready to start the duel?', ctaBottomDesc: 'Download free on Google Play — available in English, Portuguese and Spanish!',
+        privacy: 'Privacy Policy'
+      },
+      es: {
+        backStudio: '← Volver a Attarding Games', badge: '🕹️ Juego Oficial • Attarding Games',
+        heroTitle: '2P Arcade: <span class="grad-text">8 Juegos Offline</span> en el Mismo Celular',
+        heroDesc: 'Desafía a amigos, hijos o pareja en el mismo teléfono — sin necesitar Wi-Fi. ¡Los 8 clásicos en una app ligera de solo 24 MB!',
+        stat1: '🕹️ 8 Juegos en 1 App', stat2: '📶 100% Offline', stat3: '👥 1 o 2 Jugadores', stat4: '⚡ Solo 24 MB • Gratis',
+        ctaPlay: 'Descargar Gratis en Google Play', pillSub: '★ Gratis en Google Play',
+        gamesTitle: 'Los 8 Minijuegos Incluidos', gamesSub: 'Todos con 3 niveles de dificultad (Fácil, Medio y Difícil) y juego 100% offline.',
+        g1Title: 'Memoria', g1Desc: '4 temas exclusivos y duelos mentales para toda la familia.',
+        g2Title: 'Rompe-Bloques', g2Desc: 'Acción arcade neón destruyendo filas de bloques con poderes.',
+        g3Title: 'Tres en Raya', g3Desc: 'Enfrenta al robot inteligente o reta a quien está a tu lado.',
+        g4Title: 'Serpiente', g4Desc: 'Clásico nostálgico en estilo neón con modo solo y duelo por turnos.',
+        g5Title: '2048', g5Desc: 'Desliza los bloques numéricos hasta alcanzar el legendario 2048.',
+        g6Title: 'Moto Tron', g6Desc: 'Pilota con la Princesa en la pista neón esquivando láseres.',
+        g7Title: 'Rompecabezas', g7Desc: 'Desliza las piezas para armar el arte de la Princesa en tiempo récord.',
+        g8Title: 'Cañón Láser', g8Desc: 'Dispara láseres dobles y destruye objetivos numerados antes de que caigan.',
+        ctaBottomTitle: '¿Listo para empezar el duelo?', ctaBottomDesc: '¡Descárgalo gratis en Google Play — disponible en Español, Portugués e Inglés!',
+        privacy: 'Política de Privacidad'
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = i18n[lang] || i18n.pt;
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+
+    const browserLang = (navigator.language || 'pt').toLowerCase();
+    if (browserLang.startsWith('en')) applyLang('en');
+    else if (browserLang.startsWith('es')) applyLang('es');
+  </script>
+</body>
+</html>
