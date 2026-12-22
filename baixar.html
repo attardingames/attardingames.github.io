@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baixar 2P Arcade — Google Play</title>
+  <meta name="description" content="Baixe grátis o 2P Arcade: 8 jogos offline para 1 ou 2 jogadores no mesmo celular." />
+  <meta property="og:title" content="2P Arcade — 8 Jogos Offline para 1 ou 2 Jogadores" />
+  <meta property="og:description" content="Jogo da Velha, Cobrinha, Memória, Moto Tron, 2048 e mais no mesmo celular — 100% sem internet!" />
+  <meta property="og:image" content="https://attardingames.github.io/assets/icone-2p-arcade.png" />
   <style>
     body {
       margin: 0;
@@ -46,6 +50,16 @@
       text-decoration: none;
       font-size: 0.96rem;
     }
+    .sub-links {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .sub-links a {
+      color: #7dd3fc;
+      text-decoration: none;
+      margin: 0 8px;
+    }
   </style>
 </head>
 <body>
@@ -56,10 +70,33 @@
     <a id="goBtn" class="btn" href="https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade">
       ▶ Abrir 2P Arcade na Google Play
     </a>
+    <div class="sub-links">
+      <a href="jogos/2p-arcade.html">Ver os 8 jogos</a> •
+      <a href="https://www.tiktok.com/@attardinggames" target="_blank" rel="noopener">TikTok</a> •
+      <a href="https://www.youtube.com/@attardingames" target="_blank" rel="noopener">YouTube</a>
+    </div>
   </div>
   <script>
-    const PLAY_WEB = 'https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade';
-    const PLAY_INTENT = 'intent://details?id=com.attardinggames.twoparcade#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(PLAY_WEB) + ';end';
+    // Forward short & standard UTM params (e.g. ?origem=tiktok&campanha=video01) to Google Play Install Referrer
+    const params = new URLSearchParams(window.location.search);
+    const source = (params.get('utm_source') || params.get('origem') || 'site').trim().toLowerCase();
+    const medium = (params.get('utm_medium') || params.get('meio') || (source === 'site' ? 'referral' : 'social')).trim().toLowerCase();
+    const campaign = (params.get('utm_campaign') || params.get('campanha') || 'organico').trim().toLowerCase();
+
+    const refParts = [
+      'utm_source=' + encodeURIComponent(source),
+      'utm_medium=' + encodeURIComponent(medium),
+      'utm_campaign=' + encodeURIComponent(campaign)
+    ];
+    const encodedReferrer = encodeURIComponent(refParts.join('&'));
+
+    const APP_ID = 'com.attardinggames.twoparcade';
+    const PLAY_WEB = 'https://play.google.com/store/apps/details?id=' + APP_ID + '&referrer=' + encodedReferrer;
+    const PLAY_INTENT =
+      'intent://details?id=' + APP_ID + '&referrer=' + encodedReferrer +
+      '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+      encodeURIComponent(PLAY_WEB) + ';end';
+
     const isAndroid = /Android/i.test(navigator.userAgent);
     const target = isAndroid ? PLAY_INTENT : PLAY_WEB;
     document.getElementById('goBtn').href = target;

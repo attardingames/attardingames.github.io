@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://attardingames.github.io/sitemap.xml
