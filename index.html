@@ -280,6 +280,117 @@
       border-radius: 20px;
     }
 
+    /* Featured New Release / Update Spotlight (always updated on every new launch!) */
+    .spotlight-section {
+      padding: 14px 0 42px;
+    }
+
+    .spotlight-box {
+      position: relative;
+      background: linear-gradient(135deg, rgba(46, 20, 78, 0.94), rgba(18, 17, 46, 0.96));
+      border: 2px solid rgba(248, 160, 29, 0.65);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), 0 0 32px rgba(242, 84, 97, 0.18);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .spotlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(248, 160, 29, 0.24), rgba(242, 84, 97, 0.24));
+      border: 1px solid rgba(248, 160, 29, 0.75);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .spotlight-box h2 {
+      font-size: clamp(1.45rem, 3.4vw, 2.15rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-box p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .spotlight-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .spotlight-list li {
+      background: rgba(18, 17, 46, 0.72);
+      border: 1px solid rgba(248, 160, 29, 0.28);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .spotlight-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .spotlight-thumb-card {
+      background: rgba(11, 12, 34, 0.92);
+      border: 1.5px solid rgba(248, 160, 29, 0.45);
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .spotlight-thumb-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--magenta);
+    }
+
+    .spotlight-thumb-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spotlight-thumb-cap {
+      padding: 10px 8px;
+    }
+
+    .spotlight-thumb-cap strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .spotlight-thumb-cap span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
     /* Sections */
     section {
       padding: 48px 0;
@@ -522,6 +633,8 @@
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
       .cta-group { justify-content: center; }
+      .spotlight-box { grid-template-columns: 1fr; padding: 22px 18px; text-align: center; }
+      .spotlight-list { text-align: left; }
       .catalog-grid { grid-template-columns: 1fr; }
       .pillars-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
@@ -544,6 +657,7 @@
       </a>
       <div class="nav-right">
         <nav class="nav-links">
+          <a href="#novidade" data-i18n="navNew">🔥 Novidade</a>
           <a href="#jogos" data-i18n="navGames">Nossos Jogos</a>
           <a href="#sobre" data-i18n="navAbout">Sobre</a>
           <a href="#comunidade" data-i18n="navCommunity">Redes</a>
@@ -581,6 +695,47 @@
       </div>
     </section>
 
+    <!-- Featured New Release / Update Spotlight (always updated on every new launch!) -->
+    <section id="novidade" class="spotlight-section">
+      <div class="container">
+        <div class="spotlight-box">
+          <div>
+            <div class="spotlight-badge" data-i18n="spotBadge">🔥 Novidade em Destaque • 2P Arcade v3.0</div>
+            <h2 data-i18n-html="spotTitle">Chegaram os <span class="grad-text">Jogos de Cartas</span> 100% Offline!</h2>
+            <p data-i18n="spotDesc">
+              O 2P Arcade acaba de receber 2 clássicos lendários das cartas — leves, rápidos e sem precisar de Wi-Fi.
+            </p>
+            <ul class="spotlight-list">
+              <li data-i18n="spotH1">🃏 Paciência (Klondike) com 8 skins grátis de baralho e cascata clássica de vitória!</li>
+              <li data-i18n="spotH2">♠️ FreeCell com 3 níveis de dificuldade (Fácil, Médio e Difícil com 3 células livres)</li>
+              <li data-i18n="spotH3">⚡ Arraste as cartas com o dedo, filtro dedicado de Cartas e 100% offline</li>
+            </ul>
+            <div class="cta-group">
+              <a class="btn-primary js-playstore-link" href="https://play.google.com/store/apps/details?id=com.attardinggames.twoparcade" target="_blank" rel="noopener" data-i18n="spotCtaPlay">▶ Baixar Grátis na Google Play</a>
+              <a class="btn-secondary" href="jogos/2p-arcade.html#video-v3" data-i18n="spotCtaVideo">🎬 Ver Trailer & Detalhes →</a>
+            </div>
+          </div>
+
+          <div class="spotlight-cards">
+            <a class="spotlight-thumb-card" href="jogos/2p-arcade.html#video-v3">
+              <img src="assets/thumbs/solitaire_thumb.jpg" alt="Paciência (Klondike) no 2P Arcade" loading="lazy" />
+              <div class="spotlight-thumb-cap">
+                <strong data-i18n="spotCard1Title">Paciência</strong>
+                <span data-i18n="spotCard1Sub">8 Skins + Cascata</span>
+              </div>
+            </a>
+            <a class="spotlight-thumb-card" href="jogos/2p-arcade.html#video-v3">
+              <img src="assets/thumbs/freecell_thumb.jpg" alt="FreeCell no 2P Arcade" loading="lazy" />
+              <div class="spotlight-thumb-cap">
+                <strong data-i18n="spotCard2Title">FreeCell</strong>
+                <span data-i18n="spotCard2Sub">3 Dificuldades</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Studio Games Catalog -->
     <section id="jogos">
       <div class="container">
@@ -601,7 +756,7 @@
                 </div>
               </div>
               <p style="margin-top: 14px;" data-i18n="g1Summary">
-                8 jogos clássicos e arcade no mesmo app (Memória, Cobrinha, Moto Tron, Jogo da Velha, Quebra-Blocos, Quebra-Cabeça, 2048 e Canhão Laser) para jogar solo ou de 2 no mesmo celular.
+                10 jogos clássicos, arcade e de cartas no mesmo app (Paciência, FreeCell, Memória, Cobrinha, Moto Tron, Jogo da Velha, Quebra-Blocos, Quebra-Cabeça, 2048 e Canhão Laser) para jogar solo ou de 2 no mesmo celular.
               </p>
               <div class="mini-chips" style="margin-top: 14px;">
                 <span class="mini-chip" data-i18n="c1">🕹️ 10 em 1</span>
@@ -689,11 +844,21 @@
 
     const i18n = {
       pt: {
-        navGames: 'Nossos Jogos', navAbout: 'Sobre', navCommunity: 'Redes',
+        navNew: '🔥 Novidade', navGames: 'Nossos Jogos', navAbout: 'Sobre', navCommunity: 'Redes',
         badge: '🎮 Estúdio Indie Brasileiro',
         heroTitle: 'Criamos Jogos <span class="grad-text">Leves e 100% Offline</span> Para Aproximar Pessoas',
         heroDesc: 'Bem-vindo à <strong>Attarding Games</strong>! Desenvolvemos jogos mobile rápidos, divertidos e acessíveis para jogar com família, amigos ou sozinho — sem precisar de Wi-Fi.',
         ctaCatalog: '🕹️ Ver Nossos Jogos', ctaFlagship: 'Conhecer o 2P Arcade →',
+        spotBadge: '🔥 Novidade em Destaque • 2P Arcade v3.0',
+        spotTitle: 'Chegaram os <span class="grad-text">Jogos de Cartas</span> 100% Offline!',
+        spotDesc: 'O 2P Arcade acaba de receber 2 clássicos lendários das cartas — leves, rápidos e sem precisar de Wi-Fi.',
+        spotH1: '🃏 Paciência (Klondike) com 8 skins grátis de baralho e cascata clássica de vitória!',
+        spotH2: '♠️ FreeCell com 3 níveis de dificuldade (Fácil, Médio e Difícil com 3 células livres)',
+        spotH3: '⚡ Arraste as cartas com o dedo, filtro dedicado de Cartas e 100% offline',
+        spotCtaPlay: '▶ Baixar Grátis na Google Play',
+        spotCtaVideo: '🎬 Ver Trailer & Detalhes →',
+        spotCard1Title: 'Paciência', spotCard1Sub: '8 Skins + Cascata',
+        spotCard2Title: 'FreeCell', spotCard2Sub: '3 Dificuldades',
         catalogTitle: 'Nossos Jogos', catalogSub: 'Nosso catálogo oficial para Android — feito com carinho e sempre crescendo.',
         statusLive: '● Disponível na Google Play',
         g1Summary: '10 jogos clássicos, arcade e de cartas no mesmo app (Paciência, FreeCell, Memória, Cobrinha, Moto Tron, Jogo da Velha, Quebra-Blocos, Quebra-Cabeça, 2048 e Canhão Laser) para jogar solo ou de 2 no mesmo celular.',
@@ -711,11 +876,21 @@
         footerTag: 'Estúdio Indie Brasileiro', privacy: 'Política de Privacidade', directLink: 'Link Direto Google Play'
       },
       en: {
-        navGames: 'Our Games', navAbout: 'About', navCommunity: 'Socials',
+        navNew: '🔥 New', navGames: 'Our Games', navAbout: 'About', navCommunity: 'Socials',
         badge: '🎮 Brazilian Indie Studio',
         heroTitle: 'We Build <span class="grad-text">Lightweight & 100% Offline</span> Games to Bring People Together',
         heroDesc: 'Welcome to <strong>Attarding Games</strong>! We craft fast, fun and accessible mobile games for family, friends and solo play — no Wi-Fi required.',
         ctaCatalog: '🕹️ Explore Our Games', ctaFlagship: 'Explore 2P Arcade →',
+        spotBadge: '🔥 Featured Release • 2P Arcade v3.0',
+        spotTitle: 'Classic <span class="grad-text">Card Games</span> Are Here — 100% Offline!',
+        spotDesc: '2P Arcade just launched 2 iconic card classics — lightweight, smooth and playable anywhere with zero Wi-Fi.',
+        spotH1: '🃏 Klondike Solitaire with 8 free themed deck skins & classic bouncing victory cascade!',
+        spotH2: '♠️ Classic FreeCell with 3 difficulty levels (including Hard mode with 3 free cells)',
+        spotH3: '⚡ Smooth drag-and-drop cards, dedicated Card filter and 100% offline play',
+        spotCtaPlay: '▶ Download Free on Google Play',
+        spotCtaVideo: '🎬 Watch Trailer & Details →',
+        spotCard1Title: 'Solitaire', spotCard1Sub: '8 Skins + Cascade',
+        spotCard2Title: 'FreeCell', spotCard2Sub: '3 Difficulties',
         catalogTitle: 'Our Games', catalogSub: 'Our official Android catalog — crafted with care and growing.',
         statusLive: '● Live on Google Play',
         g1Summary: '10 classic, arcade and card games in one app (Solitaire, FreeCell, Memory, Snake, Tron Ryder, Tic-Tac-Toe, Brick Breaker, Slide Puzzle, 2048 and Cyber Cannon) for 1 or 2 players on the same phone.',
@@ -733,11 +908,21 @@
         footerTag: 'Brazilian Indie Game Studio', privacy: 'Privacy Policy', directLink: 'Direct Google Play Link'
       },
       es: {
-        navGames: 'Nuestros Juegos', navAbout: 'Sobre Nosotros', navCommunity: 'Redes',
+        navNew: '🔥 Novedad', navGames: 'Nuestros Juegos', navAbout: 'Sobre Nosotros', navCommunity: 'Redes',
         badge: '🎮 Estudio Indie Brasileño',
         heroTitle: 'Creamos Juegos <span class="grad-text">Ligeros y 100% Offline</span> Para Acercar Personas',
         heroDesc: '¡Bienvenido a <strong>Attarding Games</strong>! Desarrollamos juegos móviles rápidos, divertidos y accesibles para disfrutar con familia, amigos o solo — sin necesitar Wi-Fi.',
         ctaCatalog: '🕹️ Ver Nuestros Juegos', ctaFlagship: 'Conocer 2P Arcade →',
+        spotBadge: '🔥 Novedad Destacada • 2P Arcade v3.0',
+        spotTitle: '¡Llegaron los <span class="grad-text">Juegos de Cartas</span> 100% Offline!',
+        spotDesc: '2P Arcade acaba de sumar 2 clásicos legendarios de cartas — ligeros, rápidos y sin necesitar Wi-Fi.',
+        spotH1: '🃏 Solitario (Klondike) con 8 skins gratis de baraja y cascada clásica de victoria!',
+        spotH2: '♠️ FreeCell con 3 niveles de dificultad (Fácil, Medio y Difícil con 3 celdas libres)',
+        spotH3: '⚡ Arrastra cartas con el dedo, filtro exclusivo de Cartas y 100% offline',
+        spotCtaPlay: '▶ Descargar Gratis en Google Play',
+        spotCtaVideo: '🎬 Ver Tráiler y Detalles →',
+        spotCard1Title: 'Solitario', spotCard1Sub: '8 Skins + Cascada',
+        spotCard2Title: 'FreeCell', spotCard2Sub: '3 Dificultades',
         catalogTitle: 'Nuestros Juegos', catalogSub: 'Nuestro catálogo oficial para Android — hecho con cariño y en constante crecimiento.',
         statusLive: '● Disponible en Google Play',
         g1Summary: '10 juegos clásicos, arcade y de cartas en una sola app (Solitario, FreeCell, Memoria, Serpiente, Moto Tron, Tres en Raya, Rompe-Bloques, Rompecabezas, 2048 y Cañón Láser) para 1 o 2 jugadores en el mismo celular.',
